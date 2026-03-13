@@ -157,6 +157,7 @@ def create_order():
         """, (order_id, it['row']['id'], it['row']['name'],
               it['qty'], it['price'], it['sub']), commit=True)
 
+
     if pay_status == 'paid':
         query("""
             INSERT INTO payments (order_id, amount, method, txn_id, status)
